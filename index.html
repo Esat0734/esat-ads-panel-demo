@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esat Ads Panel - HTML Demo</title>
+    <meta
+      name="description"
+      content="Google Ads, Meta Ads, TikTok Ads ve LinkedIn Ads için demo reklam yönetim paneli."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#dashboard" data-page-link="dashboard" aria-label="Dashboard'a git">
+          <span class="brand-mark">EA</span>
+          <span class="brand-copy">
+            <strong>Esat Ads Panel</strong>
+            <small>Demo SaaS cockpit</small>
+          </span>
+        </a>
+
+        <nav class="side-nav" aria-label="Ana menü">
+          <button class="nav-item active" type="button" data-page-link="dashboard">
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" type="button" data-page-link="performance">
+            <span>Performance</span>
+          </button>
+          <button class="nav-item" type="button" data-page-link="campaign-builder">
+            <span>Campaign Builder</span>
+          </button>
+          <button class="nav-item" type="button" data-page-link="creative-generator">
+            <span>Creative Generator</span>
+          </button>
+          <button class="nav-item" type="button" data-page-link="clients">
+            <span>Clients</span>
+          </button>
+          <button class="nav-item" type="button" data-page-link="campaigns">
+            <span>Campaigns</span>
+          </button>
+          <button class="nav-item" type="button" data-page-link="reports">
+            <span>Reports</span>
+          </button>
+          <button class="nav-item" type="button" data-page-link="settings">
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Demo mode</strong>
+            <p>API, backend ve veritabanı yok. Tüm veriler mock data.</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <div class="main-area">
+        <header class="topbar">
+          <button class="icon-button mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Menüyü aç">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="topbar-search">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" placeholder="Müşteri, kampanya veya rapor ara" />
+          </div>
+
+          <select class="client-select" id="globalClientSelect" aria-label="Müşteri seç">
+            <option>Nova Klinik</option>
+            <option>Vento Mobilya</option>
+            <option>Atlas Academy</option>
+            <option>Luma Real Estate</option>
+          </select>
+
+          <div class="user-chip">
+            <span>EÜ</span>
+            <strong>Esat Üzüm</strong>
+          </div>
+        </header>
+
+        <main class="content">
+          <section class="page active" id="page-dashboard" data-page="dashboard">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Dashboard</p>
+                <h1>Reklam operasyon özeti</h1>
+                <p>Google, Meta, TikTok ve LinkedIn kampanyaları için demo KPI görünümü.</p>
+              </div>
+              <button class="primary-button" type="button" data-page-link="campaign-builder">Yeni kampanya</button>
+            </div>
+
+            <div class="metric-grid" id="dashboardMetrics"></div>
+
+            <div class="dashboard-grid">
+              <article class="panel panel-large">
+                <div class="panel-title">
+                  <div>
+                    <h2>Aylık kanal harcaması</h2>
+                    <p>Mock data ile trend görünümü</p>
+                  </div>
+                  <span class="pill">Son 6 ay</span>
+                </div>
+                <div class="bar-chart" id="spendBars"></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-title">
+                  <div>
+                    <h2>AI önerileri</h2>
+                    <p>Demo insight akışı</p>
+                  </div>
+                </div>
+                <div class="insight-list" id="dashboardInsights"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="page" id="page-performance" data-page="performance">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Live Performance Dashboard</p>
+                <h1>Canlı reklam performans paneli</h1>
+                <p>Platform bazlı harcama, gösterim, tıklama, CTR, CPC, CPM, dönüşüm ve ROAS.</p>
+              </div>
+            </div>
+
+            <div class="filter-card">
+              <label>
+                Tarih aralığı
+                <select>
+                  <option>Son 7 gün</option>
+                  <option selected>Son 14 gün</option>
+                  <option>Son 30 gün</option>
+                </select>
+              </label>
+              <label>
+                Platform
+                <select id="performancePlatformFilter">
+                  <option>Tüm platformlar</option>
+                  <option>Google Ads</option>
+                  <option>Meta Ads</option>
+                  <option>TikTok Ads</option>
+                  <option>LinkedIn Ads</option>
+                </select>
+              </label>
+              <label>
+                Müşteri
+                <select>
+                  <option>Tüm müşteriler</option>
+                  <option>Nova Klinik</option>
+                  <option>Vento Mobilya</option>
+                </select>
+              </label>
+              <label>
+                Kampanya
+                <select>
+                  <option>Tüm kampanyalar</option>
+                  <option>Lead Search</option>
+                  <option>Catalog Sales</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="platform-grid" id="platformMetrics"></div>
+
+            <div class="chart-grid">
+              <article class="panel">
+                <h2>Günlük harcama grafiği</h2>
+                <div class="mini-line-chart" id="dailySpendChart"></div>
+              </article>
+              <article class="panel">
+                <h2>Tıklama grafiği</h2>
+                <div class="mini-line-chart cyan" id="clickChart"></div>
+              </article>
+              <article class="panel">
+                <h2>Dönüşüm grafiği</h2>
+                <div class="mini-line-chart green" id="conversionChart"></div>
+              </article>
+              <article class="panel">
+                <h2>Platform karşılaştırması</h2>
+                <div class="comparison-list" id="platformComparison"></div>
+              </article>
+            </div>
+
+            <article class="panel">
+              <div class="panel-title">
+                <div>
+                  <h2>AI Insights</h2>
+                  <p>Demo optimizasyon önerileri</p>
+                </div>
+              </div>
+              <div class="insight-list" id="performanceInsights"></div>
+            </article>
+          </section>
+
+          <section class="page" id="page-campaign-builder" data-page="campaign-builder">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Auto-Campaign Setup</p>
+                <h1>Kampanya kurulum asistanı</h1>
+                <p>Formu doldur, demo kampanya önerisini otomatik üret.</p>
+              </div>
+            </div>
+
+            <div class="split-layout">
+              <form class="panel form-panel" id="campaignBuilderForm">
+                <label>İşletme adı <input name="businessName" value="Nova Klinik" required /></label>
+                <label>Web sitesi <input name="website" value="https://novaklinik.com" required /></label>
+                <label>Sektör <input name="industry" value="Sağlık ve estetik" required /></label>
+                <label>
+                  Hedef platform
+                  <select name="platform">
+                    <option>Google Ads</option>
+                    <option>Meta Ads</option>
+                    <option>TikTok Ads</option>
+                    <option>LinkedIn Ads</option>
+                  </select>
+                </label>
+                <label>
+                  Kampanya hedefi
+                  <select name="objective">
+                    <option>Satış</option>
+                    <option selected>Lead toplama</option>
+                    <option>Web sitesi trafiği</option>
+                    <option>Marka bilinirliği</option>
+                  </select>
+                </label>
+                <label>Günlük bütçe <input name="dailyBudget" type="number" value="1500" min="100" /></label>
+                <label>Hedef ülke/şehir <input name="location" value="İstanbul" /></label>
+                <label>Hedef kitle yaşı <input name="age" value="25-54" /></label>
+                <label>
+                  Hedef kitle cinsiyeti
+                  <select name="gender">
+                    <option>Tümü</option>
+                    <option>Kadın</option>
+                    <option>Erkek</option>
+                  </select>
+                </label>
+                <label class="wide">
+                  Ürün/hizmet açıklaması
+                  <textarea name="description">Diş estetiği, implant ve gülüş tasarımı için ücretsiz ön görüşme.</textarea>
+                </label>
+                <button class="primary-button wide" type="submit">Demo kampanya önerisi üret</button>
+              </form>
+
+              <div class="result-stack" id="campaignBuilderResult">
+                <article class="empty-state">
+                  <strong>Öneri bekleniyor</strong>
+                  <p>Form gönderildiğinde kampanya adı, reklam grupları, anahtar kelimeler ve bütçe önerisi burada görünecek.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="page" id="page-creative-generator" data-page="creative-generator">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Creative Generator</p>
+                <h1>Reklam kreatif üretim alanı</h1>
+                <p>Demo reklam başlıkları, açıklamalar, CTA, hashtag ve video senaryosu üret.</p>
+              </div>
+            </div>
+
+            <div class="split-layout">
+              <form class="panel form-panel" id="creativeGeneratorForm">
+                <label>Marka adı <input name="brandName" value="Esat Ads Panel" /></label>
+                <label>Ürün/hizmet <input name="product" value="Reklam performans dashboard'u" /></label>
+                <label>
+                  Hedef platform
+                  <select name="platform">
+                    <option>Instagram</option>
+                    <option>Facebook</option>
+                    <option>Google Search</option>
+                    <option>Google Display</option>
+                    <option>TikTok</option>
+                    <option selected>LinkedIn</option>
+                  </select>
+                </label>
+                <label>
+                  İçerik tipi
+                  <select name="contentType">
+                    <option>Reklam metni</option>
+                    <option>Instagram gönderi metni</option>
+                    <option>Reels senaryosu</option>
+                    <option>Google Ads başlığı</option>
+                    <option>Google Ads açıklaması</option>
+                    <option>Banner metni</option>
+                  </select>
+                </label>
+                <label>
+                  Ton
+                  <select name="tone">
+                    <option selected>Kurumsal</option>
+                    <option>Samimi</option>
+                    <option>Lüks</option>
+                    <option>Satış odaklı</option>
+                    <option>Minimal</option>
+                  </select>
+                </label>
+                <label>Hedef kitle <input name="audience" value="KOBİ sahipleri ve pazarlama yöneticileri" /></label>
+                <label class="wide">
+                  Kampanya amacı
+                  <textarea name="objective">Demo talebi toplamak</textarea>
+                </label>
+                <button class="primary-button wide" type="submit">Kreatif set üret</button>
+              </form>
+
+              <div class="result-stack" id="creativeGeneratorResult">
+                <article class="empty-state">
+                  <strong>Kreatif sonuç bekleniyor</strong>
+                  <p>Form gönderildiğinde kopyalanabilir reklam metinleri ve sosyal medya önerileri burada görünecek.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="page" id="page-clients" data-page="clients">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Clients</p>
+                <h1>Müşteri portföyü</h1>
+                <p>Demo müşteri listesi ve reklam bütçeleri.</p>
+              </div>
+            </div>
+            <div class="table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Müşteri</th>
+                    <th>Sektör</th>
+                    <th>Bütçe</th>
+                    <th>ROAS</th>
+                    <th>Durum</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTable"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="page" id="page-campaigns" data-page="campaigns">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Campaigns</p>
+                <h1>Kampanya performansı</h1>
+                <p>Demo kampanya listesi.</p>
+              </div>
+            </div>
+            <div class="table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kampanya</th>
+                    <th>Platform</th>
+                    <th>Müşteri</th>
+                    <th>Harcama</th>
+                    <th>Dönüşüm</th>
+                    <th>Durum</th>
+                  </tr>
+                </thead>
+                <tbody id="campaignsTable"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="page" id="page-reports" data-page="reports">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Reports</p>
+                <h1>Demo raporlar</h1>
+                <p>Müşteri ve dönem bazlı rapor kartları.</p>
+              </div>
+            </div>
+            <div class="report-grid" id="reportsGrid"></div>
+          </section>
+
+          <section class="page" id="page-settings" data-page="settings">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Settings</p>
+                <h1>Panel ayarları</h1>
+                <p>Bu demo sürümde tüm ayarlar yerel ve mock yapıdadır.</p>
+              </div>
+            </div>
+            <div class="settings-grid">
+              <article class="panel">
+                <h2>Demo veri modu</h2>
+                <p>Gerçek API, Supabase, OAuth veya veritabanı bağlantısı kullanılmıyor.</p>
+              </article>
+              <article class="panel">
+                <h2>Entegrasyon hazırlığı</h2>
+                <p>İleride Google Ads, Meta Ads, TikTok Ads ve LinkedIn Ads için servis katmanı eklenebilir.</p>
+              </article>
+              <article class="panel">
+                <h2>Responsive yapı</h2>
+                <p>Sidebar, tablolar ve kartlar mobil/tablet/masaüstü için uyumlu tasarlandı.</p>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
